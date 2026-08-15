@@ -6,3 +6,7 @@
 .Xil/
 **/project/
 _push.sh
+_*.sh
+_*.py
+*.o
+obj/

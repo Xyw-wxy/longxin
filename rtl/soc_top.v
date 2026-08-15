@@ -725,8 +725,8 @@ wire        score_uart_active;
 wire [31:0] matmul_crc_result;
 wire       score_uart_txd_unused = score_uart_txd;
 wire       score_uart_active_unused = score_uart_active;
-`ifdef FBG484_UART
-/* fbg484 board: unidirectional uart_rxd/uart_txd (same as root rtl/soc_top).
+`ifdef BOARD_SPLIT_UART
+/* USB board: unidirectional uart_rxd/uart_txd (same as root rtl/soc_top).
  * Wrapper drives UART_RX from uart_rxd; SoC must not fight the RX pad. */
 assign     UART_RX     = 1'bz;
 assign     UART_TX     = uart0_txd_o;

@@ -5,7 +5,7 @@
 // Date        : Tue Aug 11 23:15:05 2026
 // Host        : LAPTOP-SRAGHG59 running 64-bit major release  (build 9200)
 // Command     : write_verilog -force -mode synth_stub
-//               d:/27jichuang/ciciec2026_loongson_regional_dual/fpga/fbg484_quad_av/ip/pll_50m_60m/pll_50m_60m_stub.v
+//               d:/27jichuang/ciciec2026_loongson_regional_dual/fpga/board/ip/pll_50m_60m/pll_50m_60m_stub.v
 // Design      : pll_50m_60m
 // Purpose     : Stub declaration of top-level module interface
 // Device      : xc7a200tfbg484-2

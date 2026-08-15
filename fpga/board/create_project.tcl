@@ -1,10 +1,9 @@
-# Quad sentinel + UAC/UVC/FPU/LACC on USB board xc7a200tfbg484-2
-# Pins: exact copy of fpga/constraints/soc.xdc (484 board).
+# Quad sentinel + UAC/UVC/FPU/LACC on USB board (Artix-7 200T).
 # FPU: original APB DEV1 @ 0xbf004000 (APB_FPU_Top) — not moved.
 set HERE [file normalize [file dirname [info script]]]
 set ROOT [file normalize [file join $HERE ../..]]
-set CDUAL [file join $ROOT cloud_dual]
-set project_name Fbg484_QuadAV
+set SOC_RTL [file join $ROOT rtl]
+set project_name QuadAV
 set project_path [file join $HERE project]
 set project_part xc7a200tfbg484-2
 set MIF [file join $HERE images axi_ram.mif]
@@ -18,7 +17,7 @@ file delete -force $project_path
 file mkdir $IP_DIR
 create_project -force $project_name $project_path -part $project_part
 
-add_files -scan_for_includes [file join $CDUAL rtl]
+add_files -scan_for_includes $SOC_RTL
 # Drop ThinPad/cloud PLL — generate board PLL below (50 MHz in on R4)
 set cloud_pll [get_files -quiet */PLL_2023_2/clk_pll.xci]
 if {[llength $cloud_pll] > 0} {
@@ -29,7 +28,7 @@ if {[llength $old_cam_pll] > 0} {
   remove_files $old_cam_pll
 }
 
-add_files -norecurse [file join $HERE rtl soc_fbg484_top.v]
+add_files -norecurse [file join $HERE rtl soc_board_top.v]
 add_files -norecurse $MIF
 
 # AV peripherals
@@ -102,16 +101,16 @@ if {[llength $bad_files] > 0} {
 
 add_files -fileset constrs_1 [file join $HERE constraints soc.xdc]
 
-# LAB_A7_BRAM = on-chip program BRAM; FBG484_UART = split uart_rxd/txd like root 484 SoC
-set_property verilog_define [list LAB_A7_BRAM FBG484_UART AV_DEMO SRAM_Init_File=\"axi_ram.mif\"] [current_fileset]
+# LAB_A7_BRAM = on-chip program BRAM; BOARD_SPLIT_UART = split uart_rxd/txd
+set_property verilog_define [list LAB_A7_BRAM BOARD_SPLIT_UART AV_DEMO SRAM_Init_File=\"axi_ram.mif\"] [current_fileset]
 set_property include_dirs [list \
-  [file join $CDUAL rtl/ip/open-la500] \
-  [file join $CDUAL rtl/ip/CNN_Accel-master] \
+  [file join $SOC_RTL ip/open-la500] \
+  [file join $SOC_RTL ip/CNN_Accel-master] \
   [file join $CAM_RTL] \
 ] [current_fileset]
-set_property top soc_fbg484_top [current_fileset]
+set_property top soc_board_top [current_fileset]
 
 file copy -force $MIF [file join $project_path axi_ram.mif]
 
-puts "INFO: project=$project_name part=$project_part top=soc_fbg484_top"
-puts "INFO: pins=IDENTICAL to fpga/constraints/soc.xdc  FPU=APB@0xbf004000  FBG484_UART=1"
+puts "INFO: project=$project_name part=$project_part top=soc_board_top"
+puts "INFO: pins=IDENTICAL to fpga/constraints/soc.xdc  FPU=APB@0xbf004000  BOARD_SPLIT_UART=1"

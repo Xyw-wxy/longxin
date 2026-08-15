@@ -622,7 +622,7 @@ mul u_mul(
     );
 
 `ifdef HAS_LACC
-/* Accel once: CPU2 on quad; CPU1 on DUAL_CORE (fbg484 fit). */
+/* Accel once: CPU2 on quad; CPU1 on DUAL_CORE (resource fit). */
 generate
 `ifdef DUAL_CORE
 if (CORE_ID == 1) begin : gen_lacc

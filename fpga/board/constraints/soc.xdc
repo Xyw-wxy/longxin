@@ -1,4 +1,4 @@
-# Clock / IO for Loongson Artix-7 xc7a200tfbg484-2
+# Clock / IO for Loongson Artix-7 200T USB board
 create_clock -period 20.000 -name clk [get_ports clk]
 
 #---------------------- system ---------------------------

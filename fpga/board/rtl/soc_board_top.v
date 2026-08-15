@@ -1,13 +1,13 @@
 `timescale 1ns / 1ps
 /*
- * fbg484 USB board wrapper around cloud_dual quad SoC.
- * Pin names / packages match fpga/constraints/soc.xdc (xc7a200tfbg484-2).
+ * USB board wrapper around cloud_dual quad SoC.
+ * Pin names / packages match fpga/board/constraints/soc.xdc.
  *
  * FPU stays on APB DEV1 @ 0xbf004000 (same as original APB_FPU_Top).
  * AV_DEMO: I2S mic + UAC + UVC/OV5640 + camera tap APB.
  * Program memory: on-chip BRAM (LAB_A7_BRAM) — no ThinPad BaseRAM on this board.
  */
-module soc_fbg484_top (
+module soc_board_top (
     input           clk,
     input           reset,          // board U7: 1=run, 0=reset (active-low sense)
     output          led,
@@ -57,7 +57,7 @@ wire        ext_ram_ce_n, ext_ram_oe_n, ext_ram_we_n;
 
 wire        UART_RX;
 wire        UART_TX;
-/* Board RX drives SoC RX pad; SoC TX drives board TX (FBG484_UART). */
+/* Board RX drives SoC RX pad; SoC TX drives board TX (BOARD_SPLIT_UART). */
 assign UART_RX = uart_rxd;
 assign uart_txd = UART_TX;
 
